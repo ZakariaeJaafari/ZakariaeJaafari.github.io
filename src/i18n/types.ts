@@ -73,6 +73,7 @@ export interface Dictionary {
     heading: string;
     intro: string;
     usedIn: string;
+    ragNote: string;
     names: Record<SkillGroup["id"], string>;
   };
   education: {
