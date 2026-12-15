@@ -15,11 +15,18 @@ reproduced.
 
 ## What it contains
 
-- Hero, about, experience, skills, featured projects, education, certifications, contact
-- Dedicated pages for ChantiePro and four NYC taxi data-engineering implementations
-- English and French CV PDFs in `public/cv/`
-- The Arabic locale clearly links to the English CV; no Arabic PDF is presented
+- A project map: each line is a public project, each stop a technology it uses
+- Case studies for seven public projects, from ChantiePro to TransitPulse London
+- Experience, skills linked to where they were used, education, certifications, contact
+- English, French and Arabic, with light and dark themes
+- English and French CV PDFs in `public/cv/` (the Arabic pages link to the English CV)
 - Semantic HTML, JSON-LD, Open Graph, hreflang, sitemap, `robots.txt`
+
+## Adding a project
+
+1. Add an entry to `src/data/projects.ts` (colour, tier, stack, screenshots).
+2. Add the short copy, figures and pipeline steps to `src/i18n/work.ts`.
+3. Add the case study under `projectPages` in `src/i18n/en.ts`, `fr.ts` and `ar.ts`.
 
 ## Local development
 

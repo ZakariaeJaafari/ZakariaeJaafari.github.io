@@ -44,7 +44,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
-  jobTitle: t.hero.title,
+  jobTitle: "Software Engineer",
   url: site.url,
   email: site.email,
   telephone: site.phone,
@@ -56,6 +56,16 @@ const personJsonLd = {
   },
   sameAs: [site.github, site.linkedin],
   knowsLanguage: ["ar", "fr", "en"],
+  alumniOf: ["INSEA", "Université Laval"].map((name) => ({
+    "@type": "CollegeOrUniversity",
+    name,
+  })),
+  hasCredential: t.education.certs.map((c) => ({
+    "@type": "EducationalOccupationalCredential",
+    name: c.title,
+    recognizedBy: { "@type": "Organization", name: c.issuer },
+    ...(c.url && { url: c.url }),
+  })),
 };
 
 const websiteJsonLd = {
@@ -89,8 +99,15 @@ const websiteJsonLd = {
       href={new URL(`/en${rest === "/" ? "/" : rest}`, site.url).href}
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#F3F0E8" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem("theme");
+        if (saved) document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
     <meta name="robots" content="index, follow" />
 
     <meta property="og:type" content={ogType} />
@@ -123,36 +140,12 @@ const websiteJsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
     <script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
   </head>
-  <body class="min-h-screen bg-paper text-ink antialiased">
+  <body>
     <a class="skip-link" href="#main">{t.nav.skip}</a>
     <Header locale={locale} t={t} />
     <main id="main">
       <slot />
     </main>
     <Footer t={t} />
-    <script>
-      const show = (el: Element) => el.classList.add("is-visible");
-      const reduce = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      const nodes = document.querySelectorAll(".reveal");
-      if (reduce) {
-        nodes.forEach(show);
-      } else {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                show(entry.target);
-                io.unobserve(entry.target);
-              }
-            }
-          },
-          { threshold: 0.08, rootMargin: "80px 0px" },
-        );
-        nodes.forEach((el) => io.observe(el));
-        window.setTimeout(() => nodes.forEach(show), 600);
-      }
-    </script>
   </body>
 </html>

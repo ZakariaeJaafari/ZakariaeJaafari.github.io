@@ -1,192 +1,244 @@
 @import "tailwindcss";
-@import "@fontsource-variable/source-serif-4";
-@import "@fontsource-variable/ibm-plex-sans";
-@import "@fontsource/ibm-plex-mono/400.css";
-@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource-variable/overpass";
 @import "@fontsource/ibm-plex-sans-arabic/400.css";
-@import "@fontsource/ibm-plex-sans-arabic/500.css";
 @import "@fontsource/ibm-plex-sans-arabic/600.css";
 
-@theme {
-  --font-sans: "IBM Plex Sans Variable", "IBM Plex Sans", ui-sans-serif, system-ui,
-    sans-serif;
-  --font-serif: "Source Serif 4 Variable", "Source Serif 4", ui-serif, Georgia,
-    "Times New Roman", serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
+@view-transition {
+  navigation: auto;
+}
 
-  --color-paper: #f3f0e8;
-  --color-ink: #16181b;
-  --color-muted: #4a535c;
-  --color-accent: #1c4e80;
-  --color-accent-hover: #143a60;
-  --color-line: #d2ccc0;
-  --color-surface: #fffcf6;
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #121317);
+  --ink: light-dark(#10131c, #f0f1f5);
+  --muted: light-dark(#4a5162, #b0b5c3);
+  --rule: light-dark(#d8dbe3, #32353f);
+  --panel: light-dark(#f2f4f8, #1c1e25);
+  --link: light-dark(#0b49d6, #8fb0ff);
+
+  /* One colour per project. Bands use the solid value with white or ink text;
+     the map uses the brighter --x-line value so lines hold up on both grounds. */
+  --blue: #0b49d6;
+  --red: #cf2318;
+  --yellow: #ffc61a;
+  --teal: #007a70;
+  --purple: #6d35b5;
+  --magenta: #b3165f;
+  --slate: #46536b;
+  --blue-line: light-dark(#0b49d6, #5b8bff);
+  --red-line: light-dark(#dc2a1e, #ff5f52);
+  --yellow-line: light-dark(#f2b200, #ffc61a);
+  --teal-line: light-dark(#00897d, #25bfae);
+  --purple-line: light-dark(#7a3fc6, #b286f2);
+
+  --font: "Overpass Variable", "Overpass", ui-sans-serif, system-ui, sans-serif;
+  --gutter: max(1.25rem, 5vw);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+:root[dir="rtl"] {
+  --font: "IBM Plex Sans Arabic", "Overpass Variable", ui-sans-serif, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  background: var(--color-paper);
-  color: var(--color-ink);
+  scroll-padding-top: 5rem;
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--font);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+[dir="rtl"] :is(h1, h2, h3) {
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+h2 {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+}
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+.lede {
+  max-width: 42rem;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 1.1875rem;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--bg);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.55rem 1.25rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+.btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.btn.solid {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.btn.solid:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Colour bands, shared by the homepage features and case-study headers */
+.band {
+  --on: #fff;
+  background: var(--c);
+  color: var(--on);
+}
+.band.yellow {
+  --on: #10131c;
+}
+.band :focus-visible {
+  outline-color: var(--on);
+}
+.band .btn:hover,
+.band .btn.solid {
+  background: var(--on);
+  border-color: var(--on);
+  color: var(--c);
+}
+.band.yellow .btn:hover,
+.band.yellow .btn.solid {
+  color: var(--yellow);
+}
+.band .btn.solid:hover {
+  background: transparent;
+  color: var(--on);
+}
+.blue { --c: var(--blue); --l: var(--blue-line); }
+.red { --c: var(--red); --l: var(--red-line); }
+.yellow { --c: var(--yellow); --l: var(--yellow-line); }
+.teal { --c: var(--teal); --l: var(--teal-line); }
+.purple { --c: var(--purple); --l: var(--purple-line); }
+.magenta { --c: var(--magenta); --l: light-dark(#b3165f, #f0699f); }
+.slate { --c: var(--slate); --l: light-dark(#46536b, #93a3c2); }
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.25rem;
+}
+.figures div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.figures dd {
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.figures dt {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.stack li {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.band .stack li {
+  background: rgb(0 0 0 / 0.2);
+}
+
+@media print {
+  header.site,
+  .map,
+  .btns {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
   }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
+  @view-transition {
+    navigation: none;
   }
-}
-
-@media (scripting: none) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-body {
-  font-family: var(--font-sans);
-  font-feature-settings: "ss01", "kern";
-  line-height: 1.6;
-  text-rendering: optimizeLegibility;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-}
-
-::selection {
-  background: color-mix(in srgb, var(--color-accent) 22%, transparent);
-  color: var(--color-ink);
-}
-
-html[dir="rtl"] {
-  --font-sans: "IBM Plex Sans Arabic", "IBM Plex Sans Variable", ui-sans-serif,
-    sans-serif;
-  --font-serif: "IBM Plex Sans Arabic", "Source Serif 4 Variable", ui-serif, serif;
-}
-
-html[dir="rtl"] body {
-  font-feature-settings: "kern";
-}
-
-.skip-link {
-  position: absolute;
-  inset-inline-start: 1rem;
-  top: -3rem;
-  z-index: 100;
-  background: var(--color-ink);
-  color: var(--color-paper);
-  padding: 0.5rem 0.85rem;
-  font-size: 0.875rem;
-}
-
-.skip-link:focus {
-  top: 1rem;
-}
-
-.hero-panel {
-  background:
-    radial-gradient(
-      900px 420px at 12% -10%,
-      color-mix(in srgb, var(--color-accent) 8%, transparent),
-      transparent 60%
-    );
-}
-
-html[dir="rtl"] .hero-panel {
-  background:
-    radial-gradient(
-      900px 420px at 88% -10%,
-      color-mix(in srgb, var(--color-accent) 8%, transparent),
-      transparent 60%
-    );
-}
-
-.photo-ring {
-  box-shadow: 0 0 0 1px var(--color-line);
-  transition: box-shadow 0.35s ease, transform 0.35s ease;
-}
-
-.photo-ring:hover {
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-accent) 18%, transparent);
-}
-
-.project-card {
-  transition:
-    transform 0.28s ease,
-    border-color 0.28s ease,
-    background-color 0.28s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-line));
-}
-
-.skill-chip {
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.skill-chip:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-}
-
-.reveal.is-visible {
-  animation: rise 0.7s ease forwards;
-}
-
-.reveal-delay {
-  animation-delay: 0.12s;
-}
-
-@keyframes rise {
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.rule {
-  border: 0;
-  border-top: 1px solid var(--color-line);
-}
-
-.prose-page a {
-  color: var(--color-accent);
-  text-underline-offset: 3px;
-}
-
-.prose-page a:hover {
-  color: var(--color-accent-hover);
 }

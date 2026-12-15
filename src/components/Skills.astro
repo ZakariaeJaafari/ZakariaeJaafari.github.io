@@ -1,42 +1,92 @@
 ---
-import type { Dictionary } from "../i18n";
+import { projects } from "../data/projects";
+import { skillGroups, type SkillGroup } from "../data/skills";
+import type { Dictionary, Locale } from "../i18n";
 
 interface Props {
+  locale: Locale;
   t: Dictionary;
 }
-
-const { t } = Astro.props;
+const { locale, t } = Astro.props;
+const proof = (g: SkillGroup) => [
+  ...g.roles.map((id) => ({
+    href: `#role-${id}`,
+    label: t.experience.roles.find((r) => r.id === id)!.short,
+  })),
+  ...g.projects.map((slug) => ({
+    href: `/${locale}/projects/${slug}/`,
+    label: projects.find((p) => p.slug === slug)!.name,
+  })),
+];
 ---
 
-<section
-  id="skills"
-  class="border-b border-line"
-  aria-labelledby="skills-heading"
->
-  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-    <div class="reveal max-w-2xl">
-      <h2 id="skills-heading" class="font-serif text-3xl tracking-tight text-ink">
-        {t.skills.heading}
-      </h2>
-      {t.skills.intro && <p class="mt-3 text-muted">{t.skills.intro}</p>}
-    </div>
-    <div class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        t.skills.groups.map((group) => (
-          <div class="reveal">
-            <h3 class="font-mono text-xs tracking-[0.16em] text-accent uppercase">
-              {group.name}
-            </h3>
-            <ul class="mt-3 flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <li class="skill-chip border border-line bg-surface px-2.5 py-1 text-sm text-ink">
-                  {item}
-                </li>
-              ))}
-            </ul>
+<section id="skills" class="wrap section" aria-labelledby="skills-heading">
+  <h2 id="skills-heading">{t.skills.heading}</h2>
+  <p class="lede">{t.skills.intro}</p>
+  <div class="rows">
+    {
+      skillGroups.map((g) => (
+        <div class="row">
+          <h3>{t.skills.names[g.id]}</h3>
+          <div>
+            <p class="items" dir="ltr">{g.items.join(", ")}</p>
+            {proof(g).length > 0 && (
+              <p class="proof">
+                <span>{t.skills.usedIn}</span>
+                {proof(g).map((l) => (
+                  <a href={l.href}>
+                    <bdi>{l.label}</bdi>
+                  </a>
+                ))}
+              </p>
+            )}
           </div>
-        ))
-      }
-    </div>
+        </div>
+      ))
+    }
   </div>
 </section>
+
+<style>
+  .rows {
+    margin-top: 2.5rem;
+  }
+  .row {
+    display: grid;
+    gap: 0.5rem 3rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  .items {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  [dir="rtl"] .items {
+    text-align: right;
+  }
+  .proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    align-items: baseline;
+    margin-top: 0.35rem;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+  .proof a {
+    padding-block: 0.2rem;
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (min-width: 56rem) {
+    .row {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+  }
+</style>

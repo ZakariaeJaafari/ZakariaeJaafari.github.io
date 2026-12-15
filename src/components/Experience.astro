@@ -5,50 +5,32 @@ import type { Dictionary } from "../i18n";
 interface Props {
   t: Dictionary;
 }
-
 const { t } = Astro.props;
 ---
 
-<section
-  id="experience"
-  class="border-b border-line"
-  aria-labelledby="experience-heading"
->
-  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-    <h2
-      id="experience-heading"
-      class="reveal font-serif text-3xl tracking-tight text-ink"
-    >
-      {t.experience.heading}
-    </h2>
-    <ol class="mt-10 space-y-0 divide-y divide-line">
+<section id="experience" class="band ink" aria-labelledby="experience-heading">
+  <div class="wrap section">
+    <h2 id="experience-heading">{t.experience.heading}</h2>
+    <ol>
       {
         t.experience.roles.map((role) => (
-          <li class="reveal grid gap-6 py-10 lg:grid-cols-12">
-            <div class="lg:col-span-4">
-              <p class="font-mono text-xs tracking-wide text-muted uppercase">
-                {role.start} — {role.end}
+          <li id={`role-${role.id}`}>
+            <div>
+              <p class="when">
+                {role.start} – {role.end}
               </p>
-              <h3 class="mt-2 font-serif text-2xl leading-snug text-ink">
-                {role.title}
-              </h3>
-              <p class="mt-1 text-accent">
-                {role.company}
-                <span class="text-muted"> — {role.location}</span>
-              </p>
+              <h3>{role.title}</h3>
+              <p>{role.company}</p>
+              <p class="dim">{role.location}</p>
             </div>
-            <div class="lg:col-span-8">
-              {role.summary && (
-                <p class="mb-4 text-[1.02rem] text-muted">{role.summary}</p>
-              )}
-              <ul class="list-disc space-y-2 ps-5 text-[1.02rem] text-muted marker:text-accent">
-                {role.bullets.map((item) => (
-                  <li>{item}</li>
+            <div>
+              <ul>
+                {role.bullets.map((b) => (
+                  <li>{b}</li>
                 ))}
               </ul>
-              <p class="mt-5 font-mono text-xs leading-relaxed text-muted">
-                <span class="text-ink">{t.experience.environment}: </span>
-                {(roleStacks[role.id] ?? []).join(" · ")}
+              <p class="dim env">
+                <strong>{t.experience.environment}:</strong> {(roleStacks[role.id] ?? []).join(", ")}
               </p>
             </div>
           </li>
@@ -57,3 +39,75 @@ const { t } = Astro.props;
     </ol>
   </div>
 </section>
+
+<style>
+  .ink {
+    --c: light-dark(#10131c, #1c1e25);
+  }
+  .dim {
+    color: #b5bac8;
+  }
+  ol {
+    margin-top: 2.5rem;
+  }
+  ol > li {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    padding-inline-start: 2.75rem;
+    padding-bottom: 3rem;
+  }
+  ol > li:last-child {
+    padding-bottom: 0;
+  }
+  ol > li::before {
+    content: "";
+    position: absolute;
+    inset-block: 0.8rem -0.8rem;
+    inset-inline-start: 0.6rem;
+    width: 8px;
+    background: var(--yellow);
+  }
+  ol > li:last-child::before {
+    display: none;
+  }
+  ol > li::after {
+    content: "";
+    position: absolute;
+    top: 0.1rem;
+    inset-inline-start: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 5px solid #fff;
+    border-radius: 50%;
+    background: var(--c);
+  }
+  h3 {
+    margin-block: 0.35rem;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+  .when {
+    font-weight: 700;
+    color: var(--yellow);
+  }
+  ul {
+    display: grid;
+    gap: 0.6rem;
+    padding-inline-start: 1.2rem;
+    list-style: disc;
+  }
+  ul li::marker {
+    color: var(--yellow);
+  }
+  .env {
+    margin-top: 1.25rem;
+    font-size: 0.95rem;
+  }
+  @media (min-width: 56rem) {
+    ol > li {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 3rem;
+    }
+  }
+</style>

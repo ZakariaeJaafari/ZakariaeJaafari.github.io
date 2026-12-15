@@ -1,203 +1,356 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import Architecture from "../../../components/Architecture.astro";
-import { projects } from "../../../data/projects";
-import { getDictionary, locales, localeFromParam } from "../../../i18n";
+import { projects, chantieServices } from "../../../data/projects";
+import { site } from "../../../data/site";
+import { getDictionary, locales, localeFromParam, work } from "../../../i18n";
 
 export function getStaticPaths() {
   return locales.flatMap((lang) =>
-    projects.map((project) => ({
+    projects.map((project, i) => ({
       params: { lang, slug: project.slug },
-      props: { project },
+      props: { project, next: projects[(i + 1) % projects.length] },
     })),
   );
 }
 
 const locale = localeFromParam(Astro.params.lang);
 const t = getDictionary(locale);
-const { project } = Astro.props;
+const { project, next } = Astro.props;
 const copy = t.projectPages[project.slug];
-const title = `${project.name} — ${t.hero.title}`;
+const brief = work[locale][project.slug];
+const phone = project.slug === "chantiepro";
 ---
 
 <BaseLayout
   locale={locale}
-  title={title}
+  title={`${project.name} — ${site.name}`}
   description={copy.oneLiner}
   path={`/${locale}/projects/${project.slug}/`}
   ogType="article"
 >
-  <article class="border-b border-line">
-    <header class="border-b border-line">
-      <div class="reveal mx-auto max-w-6xl px-5 py-14 sm:px-8">
-        <p class="font-mono text-xs tracking-wide text-muted uppercase">
-          <a
-            href={`/${locale}/#projects`}
-            class="text-muted no-underline hover:text-ink">{t.projects.crumb}</a
-          >
-          <span aria-hidden="true"> / </span>
-          {copy.role}
-        </p>
-        <h1 class="mt-3 font-serif text-4xl tracking-tight text-ink sm:text-5xl">
-          {project.name}
-        </h1>
-        <p class="mt-4 max-w-2xl text-lg text-muted">{copy.oneLiner}</p>
-        <div class="mt-6 flex flex-wrap gap-3 text-sm">
-          <a
-            href={project.github}
-            class="inline-flex border border-ink px-3 py-1.5 text-ink no-underline transition-colors hover:bg-ink hover:text-paper"
-            rel="noopener noreferrer"
-          >
-            {t.projects.source}
-          </a>
+  <article>
+    <header class:list={["band", project.color]}>
+      <div class="wrap head">
+        <a class="crumb" href={`/${locale}/#projects`}>{t.projects.crumb}</a>
+        <h1><bdi>{project.name}</bdi></h1>
+        <p class="short">{brief.short}</p>
+        <dl class="figures">
           {
-            project.demo && (
-              <a
-                href={project.demo}
-                class="inline-flex border border-line px-3 py-1.5 text-ink no-underline hover:border-ink"
-                rel="noopener noreferrer"
-              >
-                {t.projects.demo}
-              </a>
-            )
+            brief.figures.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))
           }
+        </dl>
+        <div class="btns">
+          <a class="btn solid" href={project.github} rel="noopener noreferrer">{t.projects.source}</a>
         </div>
       </div>
     </header>
 
-    <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8">
-      <div class="grid gap-12 lg:grid-cols-12">
-        <div class="prose-page max-w-2xl space-y-8 lg:col-span-8">
-          <section class="reveal" aria-labelledby="overview-heading">
-            <h2 id="overview-heading" class="font-serif text-2xl text-ink">
-              {t.projects.overview}
-            </h2>
-            <p class="mt-3 text-[1.05rem] text-muted">{copy.description}</p>
-          </section>
+    <section class:list={["flow", project.color]} aria-labelledby="flow-heading">
+      <div class="wrap">
+        <h2 id="flow-heading">{t.projects.flow}</h2>
+        <ol>
           {
-            project.screenshots && project.screenshots.length > 0 && (
-              <section class="reveal" aria-labelledby="screenshots-heading">
-                <h2 id="screenshots-heading" class="font-serif text-2xl text-ink">
-                  {t.projects.screenshots}
-                </h2>
-                <div class="mt-4 grid gap-4">
-                  {project.screenshots.map((shot) => (
-                    <figure class="border border-line bg-surface">
-                      <img
-                        src={shot.src}
-                        alt={shot.alt}
-                        class="w-full"
-                        loading="lazy"
-                      />
-                    </figure>
-                  ))}
-                </div>
-              </section>
-            )
-          }
-          <section class="reveal" aria-labelledby="problem-heading">
-            <h2 id="problem-heading" class="font-serif text-2xl text-ink">
-              {t.projects.problem}
-            </h2>
-            <p class="mt-3 text-[1.05rem] text-muted">{copy.problem}</p>
-          </section>
-          <section class="reveal" aria-labelledby="solution-heading">
-            <h2 id="solution-heading" class="font-serif text-2xl text-ink">
-              {t.projects.solution}
-            </h2>
-            <p class="mt-3 text-[1.05rem] text-muted">{copy.solution}</p>
-          </section>
-          {
-            project.slug === "chantiepro" && (
-              <section class="reveal" aria-labelledby="architecture-heading">
-                <h2
-                  id="architecture-heading"
-                  class="mb-4 font-serif text-2xl text-ink"
-                >
-                  {t.projects.architecture}
-                </h2>
-                <Architecture t={t} />
-              </section>
-            )
-          }
-          <section class="reveal" aria-labelledby="features-heading">
-            <h2 id="features-heading" class="font-serif text-2xl text-ink">
-              {t.projects.inRepo}
-            </h2>
-            <ul class="mt-3 list-disc space-y-2 ps-5 text-[1.05rem] text-muted marker:text-accent">
-              {copy.features.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </section>
-          {
-            copy.decisions && (
-              <section class="reveal" aria-labelledby="decisions-heading">
-                <h2 id="decisions-heading" class="font-serif text-2xl text-ink">
-                  {t.projects.decisions}
-                </h2>
-                <dl class="mt-4 space-y-5">
-                  {copy.decisions.map((d) => (
-                    <div>
-                      <dt class="font-medium text-ink">{d.title}</dt>
-                      <dd class="mt-1 text-muted">{d.body}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-            )
-          }
-        </div>
-        <aside class="reveal lg:col-span-4">
-          <div class="border border-line bg-surface p-5">
-            <h2 class="font-mono text-xs tracking-wide text-muted uppercase">
-              {t.projects.technologies}
-            </h2>
-            <ul class="mt-3 flex flex-wrap gap-2">
-              {
-                project.stack.map((tech) => (
-                  <li class="border border-line bg-paper px-2 py-1 text-sm">
-                    {tech}
-                  </li>
-                ))
-              }
-            </ul>
-            <h2 class="mt-6 font-mono text-xs tracking-wide text-muted uppercase">
-              {t.projects.links}
-            </h2>
-            <ul class="mt-3 space-y-2 text-sm">
+            brief.flow.map(([name, note]) => (
               <li>
-                <a
-                  href={project.github}
-                  class="text-accent no-underline hover:underline"
-                  rel="noopener noreferrer">{t.projects.source}</a
-                >
+                <strong>
+                  <bdi>{name}</bdi>
+                </strong>
+                <span>{note}</span>
               </li>
-              {
-                project.demo && (
+            ))
+          }
+        </ol>
+        {
+          phone && (
+            <>
+              <h3>{t.projects.business}</h3>
+              <ul class="services" dir="ltr">
+                {chantieServices.map(([name, port]) => (
                   <li>
-                    <a
-                      href={project.demo}
-                      class="text-accent no-underline hover:underline"
-                      rel="noopener noreferrer"
-                    >
-                      {t.projects.demo}
-                    </a>
+                    {name} <span>:{port}</span>
                   </li>
-                )
-              }
-              <li>
-                <a
-                  href={`/${locale}/#projects`}
-                  class="text-muted no-underline hover:text-ink"
-                >
-                  {t.projects.all}
-                </a>
-              </li>
-            </ul>
-          </div>
-        </aside>
+                ))}
+              </ul>
+            </>
+          )
+        }
       </div>
+    </section>
+
+    <div class="wrap body">
+      <div class="prose">
+        <section>
+          <h2>{t.projects.overview}</h2>
+          <p>{copy.description}</p>
+        </section>
+        <section>
+          <h2>{t.projects.problem}</h2>
+          <p>{copy.problem}</p>
+        </section>
+        <section>
+          <h2>{t.projects.solution}</h2>
+          <p>{copy.solution}</p>
+        </section>
+        {
+          project.screenshots && (
+            <section>
+              <h2>{t.projects.screenshots}</h2>
+              <div class:list={["shots", { phone }]}>
+                {project.screenshots.map((s) => (
+                  <a href={s.src.src}>
+                    <Image
+                      src={s.src}
+                      alt={s.alt}
+                      widths={[390, 800, 1200, 1680].filter((w) => w <= s.src.width)}
+                      sizes={phone ? "18rem" : "(min-width: 64rem) 46rem, 90vw"}
+                      quality={85}
+                    />
+                  </a>
+                ))}
+              </div>
+            </section>
+          )
+        }
+        {
+          copy.decisions && (
+            <section>
+              <h2>{t.projects.decisions}</h2>
+              <dl>
+                {copy.decisions.map((d) => (
+                  <div>
+                    <dt>{d.title}</dt>
+                    <dd>{d.body}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )
+        }
+        {
+          copy.status && (
+            <section>
+              <h2>{t.projects.status}</h2>
+              <p>{copy.status}</p>
+            </section>
+          )
+        }
+      </div>
+      <aside>
+        <h2>{t.projects.technologies}</h2>
+        <ul class="stack">{project.stack.map((s) => <li>{s}</li>)}</ul>
+        <h2>{t.projects.inRepo}</h2>
+        <ul class="repo">{copy.features.map((f) => <li>{f}</li>)}</ul>
+      </aside>
     </div>
+
+    <a class:list={["band next", next.color]} href={`/${locale}/projects/${next.slug}/`}>
+      <span class="wrap">
+        <span>{t.projects.next}</span>
+        <strong><bdi>{next.name}</bdi></strong>
+      </span>
+    </a>
   </article>
 </BaseLayout>
+
+<style>
+  .head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding-block: clamp(1.75rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .crumb {
+    padding-block: 0.4rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  h1 {
+    max-width: 100%;
+    font-size: clamp(2.3rem, 6vw, 4.5rem);
+    letter-spacing: -0.03em;
+    overflow-wrap: break-word;
+  }
+  .short {
+    max-width: 44rem;
+    font-size: 1.1875rem;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+  }
+
+  .flow {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    background: var(--panel);
+  }
+  ol {
+    margin-top: 2rem;
+  }
+  ol li {
+    position: relative;
+    display: grid;
+    padding-inline-start: 2.75rem;
+    padding-bottom: 1.6rem;
+    line-height: 1.35;
+  }
+  ol li:last-child {
+    padding-bottom: 0;
+  }
+  ol li::before {
+    content: "";
+    position: absolute;
+    inset-block: 0.75rem -0.75rem;
+    inset-inline-start: 0.6rem;
+    width: 8px;
+    background: var(--l);
+  }
+  ol li:last-child::before {
+    display: none;
+  }
+  ol li::after {
+    content: "";
+    position: absolute;
+    top: -0.1rem;
+    inset-inline-start: 0;
+    width: 1.7rem;
+    height: 1.7rem;
+    border: 5px solid var(--ink);
+    border-radius: 50%;
+    background: var(--bg);
+  }
+  ol strong {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  ol span {
+    color: var(--muted);
+    font-size: 1rem;
+  }
+  @media (min-width: 64rem) {
+    ol {
+      display: flex;
+    }
+    ol li,
+    ol li:last-child {
+      flex: 1 1 0;
+      align-content: start;
+      padding-block: 2.75rem 0;
+      padding-inline: 0 1rem;
+    }
+    ol li::before {
+      inset-block: 0.6rem auto;
+      inset-inline: 0.75rem -0.75rem;
+      width: auto;
+      height: 8px;
+    }
+  }
+  h3 {
+    margin-top: 2.75rem;
+    font-size: 1.25rem;
+  }
+  .services {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  .services li {
+    padding: 0.7rem 0.9rem;
+    border-radius: 8px;
+    background: var(--bg);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .services span {
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .body {
+    display: grid;
+    gap: 3.5rem;
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+  .prose {
+    display: grid;
+    align-content: start;
+    gap: 2.75rem;
+    max-width: 46rem;
+  }
+  .prose p,
+  .prose dl {
+    margin-top: 0.9rem;
+  }
+  .prose dl {
+    display: grid;
+    gap: 1.4rem;
+  }
+  .prose dt {
+    font-weight: 700;
+  }
+  .shots {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+  .shots img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+  }
+  .shots.phone {
+    grid-template-columns: repeat(2, minmax(0, 17rem));
+  }
+  aside h2 {
+    font-size: 1.25rem;
+  }
+  aside .stack {
+    margin-block: 1rem 2.5rem;
+  }
+  .repo {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-inline-start: 1.1rem;
+    list-style: disc;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .repo li {
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 64rem) {
+    .body {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+      gap: 5rem;
+    }
+  }
+
+  .next {
+    display: block;
+  }
+  .next .wrap {
+    display: grid;
+    gap: 0.25rem;
+    padding-block: clamp(2rem, 4vw, 3rem);
+  }
+  .next strong {
+    font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .next:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 6px;
+  }
+</style>

@@ -4,65 +4,87 @@ import type { Dictionary } from "../i18n";
 interface Props {
   t: Dictionary;
 }
-
 const { t } = Astro.props;
 ---
 
-<section
-  id="education"
-  class="border-b border-line"
-  aria-labelledby="education-heading"
->
-  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-12">
-    <div class="reveal lg:col-span-7">
-      <h2
-        id="education-heading"
-        class="font-serif text-3xl tracking-tight text-ink"
-      >
-        {t.education.heading}
-      </h2>
-      <ol class="mt-8 divide-y divide-line">
+<section id="education" class="edu" aria-labelledby="education-heading">
+  <div class="wrap section grid">
+    <div>
+      <h2 id="education-heading">{t.education.heading}</h2>
+      <ul>
         {
-          t.education.items.map((item) => (
-            <li class="py-5">
-              <p class="font-mono text-xs text-muted">
-                {item.start} — {item.end}
+          t.education.items.map((i) => (
+            <li>
+              <h3>{i.title}</h3>
+              <p>
+                {i.school}, {i.location}
               </p>
-              <h3 class="mt-1 font-serif text-xl text-ink">{item.title}</h3>
-              <p class="text-muted">
-                {item.school}
-                <span> — {item.location}</span>
+              <p class="dim">
+                {i.start} – {i.end}
               </p>
-              {item.note && <p class="text-sm text-muted">{item.note}</p>}
             </li>
           ))
         }
-      </ol>
+      </ul>
     </div>
-    <div class="reveal lg:col-span-5">
-      <h2
-        id="certifications-heading"
-        class="font-serif text-3xl tracking-tight text-ink"
-      >
-        {t.education.certsHeading}
-      </h2>
-      <ol
-        class="mt-8 divide-y divide-line"
-        aria-labelledby="certifications-heading"
-      >
+    <div>
+      <h2>{t.education.certsHeading}</h2>
+      <ul>
         {
-          t.education.certs.map((item) => (
-            <li class="py-5">
-              <p class="font-mono text-xs text-muted">{item.date}</p>
-              <h3 class="mt-1 font-serif text-xl text-ink">{item.title}</h3>
-              <p class="text-muted">{item.issuer}</p>
-              {item.credential && (
-                <p class="text-sm text-muted">ID {item.credential}</p>
+          t.education.certs.map((c) => (
+            <li>
+              <h3>
+                <bdi>{c.title}</bdi>
+              </h3>
+              <p>{c.issuer}</p>
+              <p class="dim">
+                {c.date}
+                {c.credential && ` (ID ${c.credential})`}
+              </p>
+              {c.url && (
+                <a href={c.url} rel="noopener noreferrer">
+                  {t.education.verify}
+                </a>
               )}
             </li>
           ))
         }
-      </ol>
+      </ul>
     </div>
   </div>
 </section>
+
+<style>
+  .edu {
+    background: var(--panel);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 3rem 5rem;
+  }
+  h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+  }
+  ul {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 1.75rem;
+  }
+  h3 {
+    margin-bottom: 0.35rem;
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  .dim {
+    color: var(--muted);
+  }
+  a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    color: var(--link);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

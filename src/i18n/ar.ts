@@ -4,12 +4,11 @@ export const ar: Dictionary = {
   meta: {
     title: "Zakariae Jaafari — مهندس برمجيات · هندسة البيانات",
     description:
-      "مهندس برمجيات Java / Spring في الرباط، أكثر من أربع سنوات تسليم في الإنتاج ومشاريع هندسة بيانات قابلة للفحص.",
+      "مهندس برمجيات في الرباط بخبرة تزيد على أربع سنوات في التسليم للإنتاج: خدمات Java وSpring Boot، وواجهات Angular، ومسارات بيانات مختبرة باستخدام Airflow وdbt وKafka.",
   },
   nav: {
-    about: "نبذة",
-    experience: "الخبرة",
     projects: "المشاريع",
+    experience: "الخبرة",
     skills: "المهارات",
     education: "التكوين",
     contact: "التواصل",
@@ -19,28 +18,36 @@ export const ar: Dictionary = {
     primary: "رئيسية",
     mobile: "الجوال",
     languages: "اللغة",
+    theme: "التبديل بين المظهر الفاتح والداكن"
   },
   hero: {
-    kickerLocation: "الرباط، المغرب",
-    kickerAvailability: "منفتح على فرص في أوروبا الناطقة بالفرنسية",
-    title: "مهندس برمجيات · هندسة البيانات",
-    headline: "Java 21 · Spring Boot · Kafka · Python · dbt · DuckDB",
-    summary:
-      "مهندس برمجيات Java / Spring، أكثر من أربع سنوات تسليم في الإنتاج بين القطاع العام وشركات الخدمات. في ADD أصمّم خدمات Java 21 / Spring Boot المصغّرة، وواجهات Angular / React، وتدفقات Kafka / Redis، مع Keycloak وJUnit / Mockito وDocker / Kubernetes.",
-    viewProjects: "عرض المشاريع",
-    photoAlt: "صورة زكرياء جعفري بقميص أبيض على خلفية فاتحة.",
+    role: "مهندس برمجيات للأنظمة الخلفية بلغة Java ومنصات البيانات",
+    summary: "منذ أكثر من أربع سنوات أسلّم برمجيات تعمل في الإنتاج لعملاء من القطاع العام والشركات. أبني خدمات Java وSpring Boot، وواجهات Angular فوقها، ومسارات البيانات المختبرة التي تجعل بياناتها مفيدة.",
+    contact: "تواصل معي",
+    photoAlt: "صورة زكرياء جعفري بقميص أبيض.",
+    facts: [
+      {
+        label: "منفتح على",
+        value: "أدوار مهندس برمجيات ومهندس بيانات في أوروبا الناطقة بالفرنسية"
+      },
+      {
+        label: "مقيم في",
+        value: "الرباط، المغرب"
+      },
+      {
+        label: "اللغات",
+        value: "العربية لغة أم، والفرنسية والإنجليزية بطلاقة"
+      },
+      {
+        label: "درست في",
+        value: "INSEA وجامعة لافال"
+      }
+    ]
   },
-  about: {
-    heading: "نبذة",
-    paragraphs: [
-      "مهندس برمجيات Java / Spring، أكثر من أربع سنوات تسليم في الإنتاج بين القطاع العام وشركات الخدمات. في وكالة التنمية الرقمية (ADD) أصمّم خدمات Java 21 / Spring Boot المصغّرة، وواجهات Angular / React، وتدفقات Kafka / Redis، مع Keycloak واختبارات JUnit / Mockito ونشر Docker / Kubernetes. أحوّل حاجة الأعمال إلى سبرنتات Scrum وأؤطّر المطوّرين المبتدئين.",
-      "يمتد هذا الأساس الخلفي إلى مشاريع هندسة بيانات قابلة للفحص: dbt / DuckDB (109 ملايين رحلة صفراء)، وELT بـ Bruin / MotherDuck، وتنسيق Kestra. خرّيج Data & Software Engineering من INSEA، ثلاثي اللغة عربية / فرنسية / إنجليزية. الرباط؛ منفتح على أوروبا الناطقة بالفرنسية.",
-    ],
-    spoken: [
-      { name: "العربية", level: "لغة أم" },
-      { name: "الفرنسية", level: "بطلاقة" },
-      { name: "الإنجليزية", level: "بطلاقة" },
-    ],
+  map: {
+    heading: "خريطة مشاريعي",
+    caption: "كل خط مشروع عام، وكل محطة تقنية يستخدمها. اختر خطاً لفتح المشروع.",
+    label: "خريطة على شكل خطوط مترو تربط خمسة مشاريع بالتقنيات المشتركة بينها. يخدم كل من Kafka وFlink وMinIO وPostgreSQL وParquet وDuckDB وdbt وMotherDuck أكثر من مشروع."
   },
   experience: {
     heading: "الخبرة",
@@ -48,6 +55,7 @@ export const ar: Dictionary = {
     roles: [
       {
         id: "add",
+        short: "وكالة التنمية الرقمية",
         title: "مهندس برمجيات (مستقل)",
         company: "وكالة التنمية الرقمية (ADD)",
         location: "الرباط، المغرب",
@@ -63,6 +71,7 @@ export const ar: Dictionary = {
       },
       {
         id: "inetum",
+        short: "Inetum",
         title: "مهندس برمجيات",
         company: "Inetum المغرب",
         location: "الرباط، المغرب",
@@ -76,6 +85,7 @@ export const ar: Dictionary = {
       },
       {
         id: "beneva",
+        short: "Beneva",
         title: "متدرّب علم بيانات (تدريب نهاية الدراسة)",
         company: "Beneva",
         location: "كيبيك، كندا",
@@ -90,31 +100,82 @@ export const ar: Dictionary = {
   },
   projects: {
     heading: "مشاريع مختارة",
-    intro:
-      "ثلاثة مشاريع قابلة للفحص تغطي هندسة الأنظمة الخلفية والتحليلات وELT السحابي. تبقى أعمال الدورة المساندة على GitHub دون إرباك الانطباع الأول.",
-    details: "تفاصيل المشروع",
-    github: "GitHub",
-    demo: "تجربة حيّة",
-    all: "كل المشاريع",
+    intro: "سبعة مستودعات عامة، من منصة Java تضم 16 خدمة إلى منصة بيانات لنقل لندن. الأرقام من عمليات تشغيل حقيقية، والشفرة متاحة للقراءة.",
+    more: "مسارات بيانات أخرى",
+    details: "قراءة دراسة الحالة",
+    source: "الشفرة على GitHub",
     overview: "نظرة عامة",
     problem: "المشكلة",
-    solution: "الحل التقني",
-    architecture: "الهندسة",
+    solution: "الحل",
+    flow: "مسار البيانات",
     inRepo: "ما يوجد في المستودع",
-    screenshots: "الواجهة",
+    screenshots: "الشاشات",
     decisions: "قرارات تقنية",
+    status: "لم يكتمل بعد",
     technologies: "التقنيات",
-    links: "روابط",
-    source: "المصدر على GitHub",
     crumb: "المشاريع",
-    pathLabel: "مسار الطلب والخدمات الخلفية",
-    business: "خدمات الأعمال",
+    next: "المشروع التالي",
+    business: "13 خدمة أعمال"
   },
   projectPages: {
+    transitpulse: {
+      oneLiner: "منصة بيانات لنقل لندن: بيانات TfL وOpen-Meteo عبر MinIO وAirflow وdlt وdbt إلى لوحة Streamlit فوق MotherDuck.",
+      description: "يجمع TransitPulse حالة خطوط المترو وتوقعات الوصول والطقس في لندن، ويحوّلها إلى جداول مختبرة ولوحة معلومات صغيرة. هو مشروعي في دورة Data Engineering Zoomcamp من DataTalksClub، ومصمم كمنصة يمكنني مواصلة تطويرها.",
+      problem: "توجد حالة الخطوط وتوقعات الوصول والطقس في واجهات عامة منفصلة تختلف في الصيغ ووتيرة التحديث. ولا تجيب أي منها عن سؤال بسيط: أي الخطوط أسوأ حالاً الآن، وكيف كان الطقس؟",
+      solution: "يحمّل dlt حالة الخطوط والطقس إلى MotherDuck، وتبقى الملفات الخام في بحيرة MinIO. تشغّل أربعة مسارات Airflow عمليات التحميل ثم dbt الذي يبني النماذج ويشغّل اختبارات البيانات في الخطوة نفسها. أما الوصول، فيقرأ برنامج أربع محطات مزدحمة، منها King's Cross وOxford Circus، وينشر كل توقع في موضوع Redpanda. وتقرأ مهام PyFlink شرائح محدودة من هذا الموضوع. وينشئ Terraform خادم Azure شُغّلت عليه MinIO وAirflow ولوحة المعلومات من البداية إلى النهاية.",
+      features: [
+        "أربعة مسارات Airflow مع إعادة المحاولة وتنفيذ dbt build في نهاية كل منها",
+        "ثمانية نماذج dbt و19 اختبار بيانات، منها التحقق من تطابق مجاميع الخطوط مع جدول الأحداث",
+        "منتِج Redpanda ومستهلكون يثبّتون مواضع قراءتهم ويرفضون كتابة الشريحة نفسها مرتين",
+        "مهام PyFlink SQL تقرأ موضوع الوصول حسب الموضع",
+        "قراءة مباشرة تم التحقق منها في 11 نوفمبر 2026: 486 توقعاً من ثلاث عمليات قراءة، أُضيف كل منها مرة واحدة فقط",
+        "Terraform لخادم Azure والشبكة ومجموعة أمان تقتصر على SSH من عنوان واحد",
+        "مسار GitHub Actions للاختبارات الوحدية وتحليل dbt والتحقق من Compose واستيراد مسارات Airflow",
+        "قرارات معمارية مكتوبة وصفحة حالة تفصل المنجز عن المخطط له"
+      ],
+      decisions: [
+        {
+          title: "MinIO للبحيرة وMotherDuck للمستودع",
+          body: "كلاهما يعتمد واجهات قياسية، S3 وSQL، ولا يكلّف شيئاً بهذا الحجم. وتعمل الشفرة نفسها على الحاسوب المحمول وعلى الخادم."
+        },
+        {
+          title: "التوقع ليس تأخيراً",
+          body: "وقت الوصول من TfL توقع وليس مقارنة مع الجدول الزمني. لذلك تسمّيه الجداول كذلك، ولا تدّعي اللوحة أنها تقيس التأخير."
+        },
+        {
+          title: "الحاسوب أولاً ثم السحابة",
+          body: "كان على المسار الكامل أن يعمل محلياً قبل أي تنفيذ لـ Terraform. ويُوقف الخادم عند عدم استخدامه لضبط التكلفة."
+        }
+      ],
+      status: "يُقرأ تدفق الوصول على دفعات محدودة. الخطوة التالية مهمة Flink مستمرة بنوافذ حسب زمن الحدث. ولا يزال جدول الوصول في اللوحة يستخدم عينة صغيرة بدلاً من التدفق المباشر."
+    },
+    "streaming-kafka-pyflink": {
+      oneLiner: "معالجة تدفقات حسب زمن الحدث باستخدام Redpanda وPyFlink وPostgreSQL: نوافذ من ساعة وعلامات مائية ونقاط حفظ.",
+      description: "منظومة تدفق مدمجة بُنيت خلال دورة Zoomcamp من DataTalksClub. يحاكي منتِج Python رحلات التاكسي، وينقلها Redpanda، وتكتب مهمتا PyFlink في PostgreSQL: الأولى تمرّر الأحداث والثانية تجمّعها.",
+      problem: "لا تصل الأحداث مرتبة. وإذا حُسبت الرحلات لحظة وصولها إلى النظام، وقعت الرحلة المتأخرة في الساعة الخطأ وأصبحت المجاميع غير صحيحة.",
+      solution: "تستخدم مهمة التجميع وقت الانطلاق الذي يحمله كل حدث. يجمع Flink الرحلات حسب منطقة الانطلاق في نوافذ ثابتة من ساعة، وينتظر المتأخرين خمس ثوانٍ قبل إغلاق النافذة. ومفتاح جدول الإخراج هو النافذة والمنطقة، فتحدّث النتيجة المكررة صفاً موجوداً بدلاً من إضافة صف جديد. ويرسل المنتِج عمداً نحو رحلة من كل خمس متأخرة من ثلاث إلى عشر ثوانٍ لاختبار ذلك.",
+      features: [
+        "منتِج في الزمن الحقيقي بأحداث متأخرة عمداً",
+        "مهمة تمرير من Redpanda إلى PostgreSQL",
+        "مهمة تجميع: الرحلات والإيرادات لكل منطقة وساعة",
+        "نقاط حفظ كل عشر ثوانٍ وتوازٍ بدرجة ثلاثة",
+        "صورة Flink 2.2 مخصصة مع Python وموصلات Kafka وJDBC",
+        "Docker Compose لـ Redpanda وPostgreSQL ومكوّنات Flink"
+      ],
+      decisions: [
+        {
+          title: "زمن الحدث بدلاً من زمن المعالجة",
+          body: "تعتمد النتيجة على وقت بدء الرحلة، فإعادة قراءة الموضوع تعطي النوافذ نفسها."
+        },
+        {
+          title: "مفتاح أساسي لجدول الإخراج",
+          body: "تحدّد بداية النافذة ومنطقة الانطلاق الصف، مما يتيح لـ Flink التحديث أو الإدراج في PostgreSQL."
+        }
+      ]
+    },
     chantiepro: {
       oneLiner:
         "16 خدمة Spring Boot 3.3 على Java 21، و6 مكتبات مشتركة، و31 ترحيل Flyway، وKafka، وAngular 18.",
-      role: "المشروع الرئيسي",
       description:
         "مشروع هندسي شخصي يصوغ شركة بناء في ثلاث عشرة خدمة أعمال وثلاث خدمات منصّة. لكل خدمة مخطط PostgreSQL خاص. التغييرات التي يجب أن يلاحظها باقي النظام تنتقل كأحداث Kafka. مساحة عمل Angular 18 في Nx في الأعلى؛ وPrometheus وGrafana وLoki وZipkin في الأسفل.",
       problem:
@@ -149,7 +210,6 @@ export const ar: Dictionary = {
     "nyc-taxi-ingestion-pipeline": {
       oneLiner:
         "مهمة محوّاة، محدودة الذاكرة، تبث ملفات رحلات سيارات الأجرة الصفراء في نيويورك إلى PostgreSQL.",
-      role: "مساند",
       description:
         "مهمة إدخال محوّاة تحمّل ملفات CSV الشهرية لسيارات الأجرة الصفراء من TLC إلى PostgreSQL على دفعات ثابتة الحجم، فتبقى ذروة الذاكرة ثابتة مهما كبر الملف. بُنيت أثناء متابعة وحدة Docker في Data Engineering Zoomcamp من DataTalksClub، ثم هُذّبت كمهمة مستقلة.",
       problem:
@@ -177,7 +237,6 @@ export const ar: Dictionary = {
     "data-analytics": {
       oneLiner:
         "نمذجة بُعدية بـ dbt وDuckDB: 109,047,518 رحلة صفراء في المصدر، و8,298,395 حقيقة عيّنة، و34 اختبارًا في CI.",
-      role: "رئيسي",
       description:
         "مستودع analytics engineering للتاكسي الأصفر والأخضر. ingest_data.py يُنزل الملفات الشهرية إلى Parquet في DuckDB (مخطط prod). ثم يبني dbt طبقات staging وintermediate وmarts. عمل من Zoomcamp الوحدة 04، محليًا بدل BigQuery.",
       problem:
@@ -195,7 +254,6 @@ export const ar: Dictionary = {
     "dataplatforme-bruin": {
       oneLiner:
         "ELT على DuckDB وMotherDuck: إدخال PyArrow بالدفعات، وإزالة التكرار، وفحوصات جودة، و6,405,008 صف سحابي واختبارات SQL في CI.",
-      role: "مساند",
       description:
         "أنبوب ELT لتاكسي نيويورك على Bruin. أصول Python تجلب parquet وتُخرج دفعات 150 ألف صف إلى DuckDB أو MotherDuck. أصول SQL تنقّي وتزيل التكرار ثم تجمّع trips_report. نفس الرمز، بيئتان. Zoomcamp الوحدة 05.",
       problem:
@@ -212,7 +270,6 @@ export const ar: Dictionary = {
     "workflow-orchestration": {
       oneLiner:
         "ETL مجدول بـ Kestra: ملفات TLC الشهرية إلى PostgreSQL عبر COPY ثم MERGE.",
-      role: "مساند",
       description:
         "تدفق Kestra (postgres_taxi_scheduled) ينزّل شهر TLC المختار، ويستخدم PostgreSQL COPY إلى جدول مرحلي، وينشئ مفتاح MD5 حتميًا، ثم يدمج البيانات في yellow_tripdata أو green_tripdata. يشغّل Docker Compose منصة Kestra ومخزن بياناتها الوصفية وPostgreSQL وpgAdmin.",
       problem:
@@ -230,84 +287,23 @@ export const ar: Dictionary = {
     },
   },
   skills: {
-    heading: "المهارات",
-    intro: "تقنيات من العمل المهني والمشاريع العامة ودورة DataTalksClub Zoomcamp.",
-    groups: [
-      {
-        name: "الخلفية التقنية",
-        items: [
-          "Java 21",
-          "Spring Boot",
-          "Spring Data JPA",
-          "Hibernate",
-          "Spring Security",
-          "Spring Cloud",
-          "REST APIs",
-          "Microservices",
-        ],
-      },
-      {
-        name: "الواجهة",
-        items: ["TypeScript", "JavaScript", "Angular", "React"],
-      },
-      {
-        name: "البيانات والرسائل",
-        items: [
-          "SQL",
-          "PostgreSQL",
-          "Oracle DB",
-          "Flyway",
-          "Redis",
-          "Kafka",
-        ],
-      },
-      {
-        name: "المنصّة والأمن",
-        items: [
-          "Docker",
-          "Kubernetes",
-          "Maven",
-          "Git",
-          "GitLab",
-          "Jenkins",
-          "CI/CD",
-          "JUnit",
-          "Mockito",
-          "Keycloak / IAM",
-          "Mendix",
-        ],
-      },
-      {
-        name: "هندسة البيانات",
-        items: [
-          "Python",
-          "pandas",
-          "dbt",
-          "DuckDB",
-          "MotherDuck",
-          "Bruin",
-          "PyArrow",
-          "Parquet",
-          "Kestra",
-          "Airflow",
-          "Spark",
-          "Flink",
-          "dlt",
-          "Kafka Streams",
-          "KSQL",
-          "Avro",
-          "BigQuery",
-          "GCS",
-          "GCP",
-          "Terraform",
-          "Docker Compose",
-        ],
-      },
-    ],
+    heading: "مهاراتي وأين استخدمتها",
+    intro: "تشير كل مجموعة إلى وظيفة أو مشروع عام يمكن التحقق منه.",
+    usedIn: "استُخدمت في",
+    names: {
+      backend: "الخلفية",
+      frontend: "الواجهة",
+      messaging: "الرسائل وقواعد البيانات",
+      pipelines: "مسارات البيانات",
+      warehouse: "البحيرة والمستودع ولوحات المعلومات",
+      delivery: "التسليم والاختبار والأمن",
+      coursework: "تدرّبت عليها في دورة Zoomcamp"
+    }
   },
   education: {
     heading: "التكوين",
     certsHeading: "الشهادات",
+    verify: "التحقق من الشارة",
     items: [
       {
         title: "برنامج تبادل في علوم الحاسوب — الذكاء الاصطناعي",
@@ -326,6 +322,12 @@ export const ar: Dictionary = {
     ],
     certs: [
       {
+        title: "Astronomer Certified for AI Orchestration Fundamentals",
+        issuer: "Astronomer",
+        date: "سبتمبر 2026",
+        url: "https://www.credly.com/badges/b314e215-a53f-4d43-bb90-f3d4d1f730bd",
+      },
+      {
         title: "Rapid Developer Certificate",
         issuer: "Mendix",
         date: "يناير 2024",
@@ -341,14 +343,12 @@ export const ar: Dictionary = {
     context: "زميل في وكالة التنمية الرقمية (ADD)",
   },
   contact: {
-    heading: "التواصل",
-    intro:
-      "مقيم في الرباط. منفتح على أدوار مهندس برمجيات ومهندس بيانات في أوروبا الناطقة بالفرنسية، بما فيها فرق منصات البيانات حيث تنتقل Java وKafka وPython.",
+    heading: "لنتحدث عن فريقك",
+    intro: "أنا منفتح على أدوار مهندس برمجيات ومهندس بيانات في أوروبا الناطقة بالفرنسية، خصوصاً في الفرق التي تجمع بين Java وKafka وPython.",
     email: "البريد",
-    phone: "الهاتف",
-    linkedin: "LinkedIn",
-    github: "GitHub",
-    cvVersions: "نسخ السيرة",
+    copy: "نسخ عنوان البريد",
+    copied: "تم النسخ",
+    phone: "الهاتف"
   },
   footer: {
     nameLine: "الرباط، المغرب",

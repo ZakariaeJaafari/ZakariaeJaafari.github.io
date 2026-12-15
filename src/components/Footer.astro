@@ -5,32 +5,33 @@ import type { Dictionary } from "../i18n";
 interface Props {
   t: Dictionary;
 }
-
 const { t } = Astro.props;
 ---
 
-<footer class="border-t border-line">
-  <div
-    class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8"
-  >
-    <p>
-      <span class="text-ink">{site.name}</span>
-      <span aria-hidden="true"> · </span>
-      {t.footer.nameLine}
-    </p>
-    <p>
-      <a href={site.github} class="text-muted no-underline hover:text-ink"
-        >GitHub</a
-      >
-      <span aria-hidden="true"> · </span>
-      <a href={site.linkedin} class="text-muted no-underline hover:text-ink"
-        >LinkedIn</a
-      >
-      <span aria-hidden="true"> · </span>
-      <a
-        href={`mailto:${site.email}`}
-        class="text-muted no-underline hover:text-ink">{site.email}</a
-      >
+<footer>
+  <div class="wrap">
+    <p><strong>{site.name}</strong>, {t.footer.nameLine}</p>
+    <p class="links">
+      <a href={site.github}>GitHub</a>
+      <a href={site.linkedin}>LinkedIn</a>
     </p>
   </div>
 </footer>
+
+<style>
+  .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 2rem;
+  }
+  .links {
+    display: flex;
+    gap: 1.5rem;
+  }
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

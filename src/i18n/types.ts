@@ -1,33 +1,34 @@
+import type { SkillGroup } from "../data/skills";
+
 export interface RoleCopy {
   id: string;
   title: string;
   company: string;
+  /** Short name used where skills point back to a job. */
+  short: string;
   location: string;
   start: string;
   end: string;
-  summary?: string;
   bullets: string[];
 }
 
+/** Long case-study copy. Homepage copy and figures live in work.ts. */
 export interface ProjectCopy {
   oneLiner: string;
-  role: string;
   description: string;
   problem: string;
   solution: string;
   features: string[];
   decisions?: { title: string; body: string }[];
+  /** What is unfinished, stated plainly. */
+  status?: string;
 }
 
 export interface Dictionary {
-  meta: {
-    title: string;
-    description: string;
-  };
+  meta: { title: string; description: string };
   nav: {
-    about: string;
-    experience: string;
     projects: string;
+    experience: string;
     skills: string;
     education: string;
     contact: string;
@@ -37,65 +38,61 @@ export interface Dictionary {
     primary: string;
     mobile: string;
     languages: string;
+    theme: string;
   };
   hero: {
-    kickerLocation: string;
-    kickerAvailability: string;
-    title: string;
-    headline: string;
+    role: string;
     summary: string;
-    viewProjects: string;
+    contact: string;
     photoAlt: string;
+    facts: { label: string; value: string }[];
   };
-  about: {
-    heading: string;
-    paragraphs: string[];
-    spoken: { name: string; level: string }[];
-  };
-  experience: {
-    heading: string;
-    environment: string;
-    roles: RoleCopy[];
-  };
+  map: { heading: string; caption: string; label: string };
+  experience: { heading: string; environment: string; roles: RoleCopy[] };
   projects: {
     heading: string;
     intro: string;
+    more: string;
     details: string;
-    github: string;
-    demo: string;
-    all: string;
+    source: string;
     overview: string;
     problem: string;
     solution: string;
-    architecture: string;
+    flow: string;
     inRepo: string;
     screenshots: string;
     decisions: string;
+    status: string;
     technologies: string;
-    links: string;
-    source: string;
     crumb: string;
-    pathLabel: string;
+    next: string;
     business: string;
   };
   projectPages: Record<string, ProjectCopy>;
   skills: {
     heading: string;
-    intro?: string;
-    groups: { name: string; items: string[] }[];
+    intro: string;
+    usedIn: string;
+    names: Record<SkillGroup["id"], string>;
   };
   education: {
     heading: string;
     certsHeading: string;
+    verify: string;
     items: {
       title: string;
       school: string;
       location: string;
       start: string;
       end: string;
-      note?: string;
     }[];
-    certs: { title: string; issuer: string; date: string; credential?: string }[];
+    certs: {
+      title: string;
+      issuer: string;
+      date: string;
+      credential?: string;
+      url?: string;
+    }[];
   };
   recommendation: {
     heading: string;
@@ -107,18 +104,10 @@ export interface Dictionary {
     heading: string;
     intro: string;
     email: string;
+    copy: string;
+    copied: string;
     phone: string;
-    linkedin: string;
-    github: string;
-    cvVersions: string;
   };
-  footer: {
-    nameLine: string;
-  };
-  notFound: {
-    title: string;
-    heading: string;
-    body: string;
-    home: string;
-  };
+  footer: { nameLine: string };
+  notFound: { title: string; heading: string; body: string; home: string };
 }

@@ -1,0 +1,62 @@
+---
+import type { Project } from "../data/projects";
+import { work, type Dictionary, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+  t: Dictionary;
+  project: Project;
+}
+const { locale, t, project: p } = Astro.props;
+const copy = work[locale][p.slug];
+---
+
+<div class:list={["summary", p.tier]}>
+  <h3><bdi>{p.name}</bdi></h3>
+  <p>{copy.short}</p>
+  <dl class="figures">
+    {
+      copy.figures.map((f) => (
+        <div>
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
+  <div class="btns">
+    <a class="btn solid" href={`/${locale}/projects/${p.slug}/`}>
+      {t.projects.details}<span class="sr-only">: {p.name}</span>
+    </a>
+    <a class="btn" href={p.github} rel="noopener noreferrer">
+      {t.projects.source}<span class="sr-only">: {p.name}</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  .summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    height: 100%;
+  }
+  .feature {
+    justify-content: center;
+  }
+  h3 {
+    font-size: clamp(1.9rem, 4vw, 3rem);
+  }
+  .half h3 {
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+  }
+  p {
+    max-width: 38rem;
+    margin-top: -0.5rem;
+  }
+  .half .btns {
+    margin-top: auto;
+  }
+</style>

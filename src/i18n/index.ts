@@ -17,3 +17,4 @@ export function localeFromParam(value: string | undefined): Locale {
 export { locales, isLocale, localeMeta, cvByLocale, cvFiles } from "./locales";
 export type { Locale } from "./locales";
 export type { Dictionary } from "./types";
+export { work } from "./work";

@@ -1,0 +1,262 @@
+---
+import { projects, type ProjectColor } from "../data/projects";
+import { localeMeta, type Dictionary, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+  t: Dictionary;
+}
+const { locale, t } = Astro.props;
+// In right-to-left pages the wide map is mirrored so the key keeps its corner.
+const rtl = localeMeta[locale].dir === "rtl";
+const W = 1220;
+
+type Anchor = "start" | "middle" | "end";
+interface Stop {
+  label: string[];
+  /** Position and label offset on the wide map. */
+  w: [number, number];
+  wl?: [number, number, Anchor];
+  /** The same for the tall phone map. */
+  n: [number, number];
+  nl: [number, number, Anchor];
+  lines: ProjectColor[];
+}
+
+// Wide map: 120 units between stops, so every diagonal sits at 45 degrees.
+const stops: Stop[] = [
+  { label: ["Angular"], w: [44, 60], n: [98, 24], nl: [-16, 5, "end"], lines: ["blue"] },
+  { label: ["Spring Boot"], w: [162, 60], n: [98, 84], nl: [-16, 5, "end"], lines: ["blue"] },
+  { label: ["Kafka,", "Redpanda"], w: [310, 60], n: [98, 144], nl: [-18, -3, "end"], lines: ["blue", "red", "yellow"] },
+  { label: ["Redis"], w: [430, 60], n: [98, 204], nl: [-16, 5, "end"], lines: ["blue"] },
+  { label: ["PostgreSQL"], w: [550, 60], n: [98, 264], nl: [-18, 5, "end"], lines: ["blue", "yellow"] },
+  { label: ["Flink"], w: [430, 180], wl: [0, 38, "middle"], n: [184, 204], nl: [18, 5, "start"], lines: ["red", "yellow"] },
+  { label: ["MinIO"], w: [670, 180], wl: [0, 38, "middle"], n: [184, 324], nl: [18, 5, "start"], lines: ["blue", "red"] },
+  { label: ["Airflow"], w: [790, 180], wl: [4, -20, "middle"], n: [184, 384], nl: [-16, 5, "end"], lines: ["red"] },
+  { label: ["Parquet"], w: [550, 300], wl: [0, 38, "middle"], n: [266, 264], nl: [18, 5, "start"], lines: ["teal", "purple"] },
+  { label: ["DuckDB"], w: [730, 300], wl: [0, -22, "middle"], n: [266, 344], nl: [18, 5, "start"], lines: ["teal", "purple"] },
+  { label: ["dbt"], w: [910, 300], wl: [14, -22, "start"], n: [266, 444], nl: [-18, 14, "end"], lines: ["red", "teal"] },
+  { label: ["MotherDuck"], w: [1030, 300], wl: [0, -22, "middle"], n: [266, 504], nl: [-18, 5, "end"], lines: ["red", "purple"] },
+  { label: ["Streamlit"], w: [1150, 300], wl: [0, -22, "middle"], n: [266, 564], nl: [-16, 5, "end"], lines: ["red"] },
+];
+
+// Lines that share a stretch run side by side, 4 units either side of centre.
+const wide: Record<string, string> = {
+  purple: "M550 304 H730 L778 352 H982 L1030 304",
+  teal: "M550 296 H730 L734 300 H910",
+  yellow: "M313 57 L433 177 L550 60",
+  red: "M307 63 L427 183 L430 180 H790 L910 300 H1150",
+  blue: "M44 60 H550 L670 180",
+};
+const tall: Record<string, string> = {
+  purple: "M270 264 V344 L306 384 V464 L270 504",
+  teal: "M262 264 V344 L266 350 V444",
+  yellow: "M101 141 L187 201 L98 264",
+  red: "M95 147 L181 207 L184 210 V384 L266 444 V564",
+  blue: "M98 24 V264 L184 324",
+};
+const order: ProjectColor[] = ["purple", "teal", "yellow", "red", "blue"];
+const lines = projects.filter((p) => order.includes(p.color));
+---
+
+<section class="map intro" aria-labelledby="map-heading">
+  <div class="wrap inner">
+    <svg class="wide" viewBox={`0 0 ${W} 404`} role="img" aria-label={t.map.label}>
+      <g transform={rtl ? `translate(${W}) scale(-1 1)` : undefined}>
+        {order.map((c) => <path class:list={["ln", c]} d={wide[c]} pathLength="1" />)}
+      </g>
+      {
+        stops.map((s) => {
+          const [dx, dy, anchor] = s.wl ?? ([0, -22, "middle"] as const);
+          const x = rtl ? W - s.w[0] : s.w[0];
+          const end = rtl && anchor === "start" ? "end" : anchor;
+          return (
+            <g class:list={["stop", ...s.lines]}>
+              <circle cx={x} cy={s.w[1]} r={s.lines.length > 1 ? 12 : 8} />
+              <text x={rtl ? x - dx : x + dx} y={s.w[1] + dy} text-anchor={end}>
+                {s.label.join(" ")}
+              </text>
+            </g>
+          );
+        })
+      }
+    </svg>
+    <svg class="tall" viewBox="0 0 356 584" role="img" aria-label={t.map.label}>
+      {order.map((c) => <path class:list={["ln", c]} d={tall[c]} pathLength="1" />)}
+      {
+        stops.map((s) => {
+          const [dx, dy, anchor] = s.nl;
+          return (
+            <g class:list={["stop", ...s.lines]}>
+              <circle cx={s.n[0]} cy={s.n[1]} r={s.lines.length > 1 ? 10 : 7} />
+              <text y={s.n[1] + dy} text-anchor={anchor}>
+                {s.label.map((part, i) => (
+                  <tspan x={s.n[0] + dx} dy={i ? 16 : 0}>{part}</tspan>
+                ))}
+              </text>
+            </g>
+          );
+        })
+      }
+    </svg>
+    <div class="key">
+      <h2 id="map-heading">{t.map.heading}</h2>
+      <p>{t.map.caption}</p>
+      <ul>
+        {
+          lines.map((p) => (
+            <li>
+              <a href={`/${locale}/projects/${p.slug}/`} class={p.color} data-line={p.color}>
+                <bdi>{p.name}</bdi>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .map {
+    background: var(--panel);
+    padding-block: clamp(2rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3.25rem);
+  }
+  .inner {
+    position: relative;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    direction: ltr;
+    overflow: visible;
+  }
+  .wide {
+    display: none;
+  }
+  .tall {
+    max-width: 26rem;
+    margin: 1.75rem auto 0;
+  }
+  .ln {
+    fill: none;
+    stroke: var(--l);
+    stroke-width: 8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    transition: opacity 0.2s;
+  }
+  .intro .ln {
+    stroke-dasharray: 1;
+    animation: draw 1.5s cubic-bezier(0.5, 0, 0.2, 1) both;
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .stop {
+    transition: opacity 0.2s;
+  }
+  circle {
+    fill: var(--bg);
+    stroke: var(--ink);
+    stroke-width: 4;
+  }
+  text {
+    fill: var(--ink);
+    font: 700 17px/1 "Overpass Variable", sans-serif;
+  }
+  .tall text {
+    font-size: 15px;
+  }
+  .key h2 {
+    font-size: clamp(1.6rem, 2.4vw, 2rem);
+  }
+  .key p {
+    max-width: 21rem;
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .key ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .key a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    background: var(--c);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .key a.yellow {
+    color: #10131c;
+  }
+  .key a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (min-width: 64rem) {
+    .tall {
+      display: none;
+    }
+    .wide {
+      display: block;
+      margin-top: 0.75rem;
+    }
+    .key p {
+      max-width: none;
+    }
+  }
+  @media (min-width: 78rem) {
+    .wide {
+      margin-top: 0;
+    }
+    .key p {
+      max-width: 21rem;
+    }
+    /* The lower left of the wide map is empty by design: the key sits there. */
+    .key {
+      position: absolute;
+      bottom: 0;
+      inset-inline-start: var(--gutter);
+      width: 36%;
+    }
+  }
+
+  /* Pointing at a line in the key fades every other line and stop. */
+  .inner:has([data-line]:is(:hover, :focus-visible)) :is(.ln, .stop) {
+    opacity: 0.14;
+  }
+  .inner:has([data-line="red"]:is(:hover, :focus-visible)) :is(.ln, .stop).red,
+  .inner:has([data-line="blue"]:is(:hover, :focus-visible)) :is(.ln, .stop).blue,
+  .inner:has([data-line="teal"]:is(:hover, :focus-visible)) :is(.ln, .stop).teal,
+  .inner:has([data-line="purple"]:is(:hover, :focus-visible)) :is(.ln, .stop).purple,
+  .inner:has([data-line="yellow"]:is(:hover, :focus-visible)) :is(.ln, .stop).yellow {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  // Draw the lines once. Without this, a resize or full-page capture that
+  // swaps the two maps would replay the animation from invisible lines.
+  const map = document.querySelector(".map.intro");
+  if (map) setTimeout(() => map.classList.remove("intro"), 1600);
+</script>

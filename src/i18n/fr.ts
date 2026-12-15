@@ -4,12 +4,11 @@ export const fr: Dictionary = {
   meta: {
     title: "Zakariae Jaafari — Ingénieur logiciel · Data Engineering",
     description:
-      "Ingénieur logiciel Java / Spring à Rabat, plus de 4 ans de livraison en production et projets data engineering inspectables.",
+      "Ingénieur logiciel à Rabat, plus de 4 ans de livraison en production. Services Java et Spring Boot, interfaces Angular et pipelines de données testés avec Airflow, dbt et Kafka.",
   },
   nav: {
-    about: "À propos",
-    experience: "Expérience",
     projects: "Projets",
+    experience: "Expérience",
     skills: "Compétences",
     education: "Formation",
     contact: "Contact",
@@ -19,29 +18,36 @@ export const fr: Dictionary = {
     primary: "Principale",
     mobile: "Mobile",
     languages: "Langue",
+    theme: "Changer de thème clair ou sombre"
   },
   hero: {
-    kickerLocation: "Rabat, Maroc",
-    kickerAvailability: "Ouvert à l'Europe francophone",
-    title: "Ingénieur logiciel · Data Engineering",
-    headline: "Java 21 · Spring Boot · Kafka · Python · dbt · DuckDB",
-    summary:
-      "Ingénieur logiciel Java / Spring, plus de 4 ans de livraison en production entre secteur public et ESN. À l'ADD, je conçois des microservices Java 21 / Spring Boot, des interfaces Angular / React et des flux Kafka / Redis, avec IAM Keycloak, tests JUnit / Mockito et déploiement Docker / Kubernetes.",
-    viewProjects: "Voir les projets",
-    photoAlt:
-      "Portrait de Zakariae Jaafari, chemise blanche, fond clair.",
+    role: "Ingénieur logiciel, backends Java et plateformes de données",
+    summary: "Depuis plus de quatre ans, je livre des logiciels en production pour le secteur public et de grands comptes. Je développe des services Java et Spring Boot, les interfaces Angular qui les exploitent, et les pipelines testés qui rendent leurs données utiles.",
+    contact: "Me contacter",
+    photoAlt: "Portrait de Zakariae Jaafari en chemise blanche.",
+    facts: [
+      {
+        label: "Ouvert à",
+        value: "Postes d'ingénieur logiciel et de data engineer en Europe francophone"
+      },
+      {
+        label: "Basé à",
+        value: "Rabat, Maroc"
+      },
+      {
+        label: "Langues",
+        value: "Français et anglais courants, arabe langue maternelle"
+      },
+      {
+        label: "Formé à",
+        value: "L'INSEA et l'Université Laval"
+      }
+    ]
   },
-  about: {
-    heading: "À propos",
-    paragraphs: [
-      "Ingénieur logiciel Java / Spring, plus de 4 ans de livraison en production entre secteur public et ESN. À l'Agence de Développement du Digital (ADD), je conçois des microservices Java 21 / Spring Boot, des interfaces Angular / React et des flux Kafka / Redis, avec IAM Keycloak, tests JUnit / Mockito et déploiement Docker / Kubernetes. Je recueille le besoin avec les métiers, le transforme en sprints Scrum et encadre des développeurs juniors.",
-      "Ce socle backend se prolonge par des projets data engineering inspectables : dbt / DuckDB (109 millions de courses yellow), ELT Bruin / MotherDuck et orchestration Kestra. Diplômé Data & Software Engineering (INSEA), trilingue arabe / français / anglais. Rabat ; ouvert à l'Europe francophone.",
-    ],
-    spoken: [
-      { name: "Arabe", level: "Langue maternelle" },
-      { name: "Français", level: "Courant" },
-      { name: "Anglais", level: "Courant" },
-    ],
+  map: {
+    heading: "Le plan de mes projets",
+    caption: "Chaque ligne est un projet public. Chaque station est une technologie utilisée. Choisissez une ligne pour ouvrir le projet.",
+    label: "Plan de type métro reliant cinq projets et leurs technologies communes. Kafka, Flink, MinIO, PostgreSQL, Parquet, DuckDB, dbt et MotherDuck servent chacun plusieurs projets."
   },
   experience: {
     heading: "Expérience",
@@ -49,6 +55,7 @@ export const fr: Dictionary = {
     roles: [
       {
         id: "add",
+        short: "ADD",
         title: "Ingénieur logiciel (Freelance)",
         company: "Agence de Développement du Digital (ADD)",
         location: "Rabat, Maroc",
@@ -64,6 +71,7 @@ export const fr: Dictionary = {
       },
       {
         id: "inetum",
+        short: "Inetum",
         title: "Ingénieur logiciel",
         company: "Inetum Maroc",
         location: "Rabat, Maroc",
@@ -77,6 +85,7 @@ export const fr: Dictionary = {
       },
       {
         id: "beneva",
+        short: "Beneva",
         title: "Stagiaire data science (PFE)",
         company: "Beneva",
         location: "Québec, Canada",
@@ -90,32 +99,83 @@ export const fr: Dictionary = {
     ],
   },
   projects: {
-    heading: "Projets en avant",
-    intro:
-      "Trois projets vérifiables couvrant architecture backend, analytics engineering et ELT cloud. Les travaux de cours complémentaires restent sur GitHub sans surcharger la première impression.",
-    details: "Fiche projet",
-    github: "GitHub",
-    demo: "Démo",
-    all: "Tous les projets",
+    heading: "Projets choisis",
+    intro: "Sept dépôts publics, d'une plateforme Java de 16 services à un lakehouse sur les transports londoniens. Les chiffres viennent d'exécutions réelles et le code est consultable.",
+    more: "Autres pipelines",
+    details: "Lire l'étude de cas",
+    source: "Code sur GitHub",
     overview: "Vue d'ensemble",
     problem: "Problème",
-    solution: "Solution technique",
-    architecture: "Architecture",
+    solution: "Solution",
+    flow: "Le parcours des données",
     inRepo: "Ce que contient le dépôt",
-    screenshots: "Interface",
+    screenshots: "Écrans",
     decisions: "Choix techniques",
+    status: "Pas encore terminé",
     technologies: "Technologies",
-    links: "Liens",
-    source: "Code sur GitHub",
     crumb: "Projets",
-    pathLabel: "Chemin de requête et services de fond",
-    business: "Services métier",
+    next: "Projet suivant",
+    business: "13 services métier"
   },
   projectPages: {
+    transitpulse: {
+      oneLiner: "Un lakehouse sur les transports londoniens : données TfL et Open-Meteo via MinIO, Airflow, dlt et dbt, jusqu'à un tableau de bord Streamlit sur MotherDuck.",
+      description: "TransitPulse collecte l'état des lignes du métro, les prédictions d'arrivée et la météo de Londres, puis en fait des tables testées et un petit tableau de bord. C'est mon projet pour le Data Engineering Zoomcamp de DataTalksClub, conçu comme une plateforme que je peux faire évoluer.",
+      problem: "L'état des lignes, les prédictions d'arrivée et la météo se trouvent dans des API publiques distinctes, avec des formats et des rythmes différents. Aucune ne répond à une question simple : quelles lignes vont le plus mal en ce moment, et quel temps faisait-il ?",
+      solution: "dlt charge l'état des lignes et la météo dans MotherDuck, et les fichiers bruts restent dans un lac MinIO. Quatre DAG Airflow lancent les chargements puis dbt, qui construit les modèles de staging et les marts et exécute les tests dans la même étape. Pour les arrivées, un programme interroge quatre stations très fréquentées, dont King's Cross et Oxford Circus, et publie chaque prédiction dans un topic Redpanda. Des jobs PyFlink lisent des tranches bornées de ce topic. Terraform crée une VM Azure sur laquelle MinIO, Airflow et le tableau de bord ont tourné de bout en bout.",
+      features: [
+        "Quatre DAG Airflow, avec reprises et un dbt build à la fin de chacun",
+        "Huit modèles dbt et 19 tests de données, dont un contrôle de cohérence entre totaux par ligne et événements",
+        "Un producteur Redpanda et des consommateurs qui valident leurs propres offsets et refusent d'écrire deux fois la même tranche",
+        "Des jobs PyFlink SQL qui lisent le topic des arrivées par offset",
+        "Interrogation en direct vérifiée le 11 novembre 2026 : 486 prédictions issues de trois relevés, chacune ajoutée une seule fois",
+        "Terraform pour la VM Azure, le réseau et un groupe de sécurité limité au SSH depuis une seule adresse",
+        "Un workflow GitHub Actions pour les tests unitaires, l'analyse dbt, la validation Compose et l'import des DAG",
+        "Des décisions d'architecture écrites et une page d'état qui sépare le réalisé du prévu"
+      ],
+      decisions: [
+        {
+          title: "MinIO pour le lac, MotherDuck pour l'entrepôt",
+          body: "Les deux parlent des interfaces standard, S3 et SQL, et ne coûtent rien à cette échelle. Le même code tourne sur un portable et sur la VM."
+        },
+        {
+          title: "Une prédiction n'est pas un retard",
+          body: "Le temps d'arrivée fourni par TfL est une prévision, pas un écart avec l'horaire. Les marts le nomment ainsi, et le tableau de bord ne prétend jamais mesurer un retard."
+        },
+        {
+          title: "Le portable d'abord, le cloud ensuite",
+          body: "Tout le parcours batch devait fonctionner en local avant le moindre terraform apply. La VM est arrêtée quand elle ne sert pas, pour maîtriser le coût."
+        }
+      ],
+      status: "Le flux des arrivées est lu par lots bornés. La prochaine étape est un job Flink continu avec des fenêtres en temps événement. La table des arrivées du tableau de bord utilise encore un petit échantillon et non le flux en direct."
+    },
+    "streaming-kafka-pyflink": {
+      oneLiner: "Traitement de flux en temps événement avec Redpanda, PyFlink et PostgreSQL : fenêtres d'une heure, watermarks et checkpoints.",
+      description: "Une pile de streaming compacte, construite pendant le Zoomcamp de DataTalksClub. Un producteur Python simule des courses de taxi, Redpanda les transporte, et deux jobs PyFlink écrivent dans PostgreSQL : l'un transmet les événements, l'autre les agrège.",
+      problem: "Les événements n'arrivent pas dans l'ordre. Si l'on compte les courses au moment où elles atteignent le système, une course en retard tombe dans la mauvaise heure et les totaux sont faux.",
+      solution: "Le job d'agrégation utilise l'heure de départ portée par chaque événement. Flink regroupe les courses par zone de départ dans des fenêtres fixes d'une heure et attend cinq secondes les retardataires avant de fermer une fenêtre. La table de sortie a pour clé la fenêtre et la zone : un résultat répété met à jour une ligne au lieu d'en ajouter une. Le producteur envoie volontairement environ une course sur cinq avec trois à dix secondes de retard pour éprouver ce mécanisme.",
+      features: [
+        "Producteur temps réel avec événements volontairement en retard",
+        "Job de transmission de Redpanda vers PostgreSQL",
+        "Job d'agrégation : courses et revenus par zone et par heure",
+        "Checkpoints toutes les dix secondes et parallélisme de trois",
+        "Image Flink 2.2 personnalisée avec Python et les connecteurs Kafka et JDBC",
+        "Docker Compose pour Redpanda, PostgreSQL et les job et task managers Flink"
+      ],
+      decisions: [
+        {
+          title: "Temps événement plutôt que temps de traitement",
+          body: "Le résultat dépend de l'heure de départ de la course : relire le topic redonne les mêmes fenêtres."
+        },
+        {
+          title: "Clé primaire sur la table de sortie",
+          body: "Le début de fenêtre et la zone de départ identifient une ligne, ce qui permet à Flink de faire un upsert dans PostgreSQL."
+        }
+      ]
+    },
     chantiepro: {
       oneLiner:
         "16 services Spring Boot 3.3 en Java 21, 6 bibliothèques partagées, 31 migrations Flyway, Kafka, Angular 18.",
-      role: "Projet phare",
       description:
         "Projet personnel d'ingénierie qui modélise une entreprise de construction en treize services métier et trois services de plateforme. Chaque service possède son schéma PostgreSQL. Les changements que le reste du système doit observer circulent en événements Kafka. Un workspace Angular 18 sous Nx au-dessus ; Prometheus, Grafana, Loki et Zipkin en dessous.",
       problem:
@@ -150,7 +210,6 @@ export const fr: Dictionary = {
     "nyc-taxi-ingestion-pipeline": {
       oneLiner:
         "Job conteneurisé, à mémoire bornée, qui stream les fichiers de taxis jaunes new-yorkais vers PostgreSQL.",
-      role: "Complémentaire",
       description:
         "Job d'ingestion Dockerisé qui charge les CSV mensuels TLC des taxis jaunes dans PostgreSQL par paquets de taille fixe, pour que la mémoire de pic reste plate quelle que soit la taille du fichier. Construit en suivant le module Docker du Data Engineering Zoomcamp de DataTalksClub, puis isolé en job autonome.",
       problem:
@@ -178,7 +237,6 @@ export const fr: Dictionary = {
     "data-analytics": {
       oneLiner:
         "Modélisation dimensionnelle avec dbt et DuckDB : 109 047 518 courses yellow en source, 8 298 395 faits échantillonnés et 34 tests exécutés en CI.",
-      role: "Projet phare",
       description:
         "Entrepôt d'analytics engineering pour les taxis yellow et green. ingest_data.py pose les fichiers mensuels en Parquet dans DuckDB (schéma prod). dbt enchaîne staging, intermediate et marts — dimensions zones et vendors, fct_trips incrémental, revenu mensuel par zone. Seeds, macros, dbt_utils et docs générées. Module 04 du Zoomcamp, exécuté en local plutôt que sur BigQuery.",
       problem:
@@ -206,7 +264,6 @@ export const fr: Dictionary = {
     "dataplatforme-bruin": {
       oneLiner:
         "ELT sur DuckDB et MotherDuck : ingestion PyArrow par lots, déduplication, contrôles qualité, 6 405 008 lignes cloud et tests SQL en CI.",
-      role: "Complémentaire",
       description:
         "Pipeline ELT NYC taxi sur Bruin. Les assets Python récupèrent le parquet TLC, cèdent des lots PyArrow de 150 000 lignes, et atterrissent dans DuckDB ou MotherDuck. Les assets SQL filtrent, joignent le lookup paiement, dédupliquent, puis agrègent trips_report. Même code, deux environnements. Module 05 du Zoomcamp.",
       problem:
@@ -233,7 +290,6 @@ export const fr: Dictionary = {
     "workflow-orchestration": {
       oneLiner:
         "ETL Kestra planifié : CSV TLC mensuels vers PostgreSQL, COPY en staging puis MERGE.",
-      role: "Complémentaire",
       description:
         "Flux Kestra (postgres_taxi_scheduled, namespace zoomcamp) : téléchargement du mois TLC choisi, PostgreSQL COPY vers une table de staging, clé MD5 déterministe, puis MERGE vers yellow_tripdata ou green_tripdata. Docker Compose lance Kestra, son stockage de métadonnées, PostgreSQL et pgAdmin. Module orchestration du Zoomcamp.",
       problem:
@@ -251,84 +307,23 @@ export const fr: Dictionary = {
     },
   },
   skills: {
-    heading: "Compétences",
-    intro: "Technologies issues de l'expérience professionnelle, de projets publics et du DataTalksClub Zoomcamp.",
-    groups: [
-      {
-        name: "Backend",
-        items: [
-          "Java 21",
-          "Spring Boot",
-          "Spring Data JPA",
-          "Hibernate",
-          "Spring Security",
-          "Spring Cloud",
-          "API REST",
-          "Microservices",
-        ],
-      },
-      {
-        name: "Frontend",
-        items: ["TypeScript", "JavaScript", "Angular", "React"],
-      },
-      {
-        name: "Données & messaging",
-        items: [
-          "SQL",
-          "PostgreSQL",
-          "Oracle DB",
-          "Flyway",
-          "Redis",
-          "Kafka",
-        ],
-      },
-      {
-        name: "Plateforme & sécurité",
-        items: [
-          "Docker",
-          "Kubernetes",
-          "Maven",
-          "Git",
-          "GitLab",
-          "Jenkins",
-          "CI/CD",
-          "JUnit",
-          "Mockito",
-          "Keycloak / IAM",
-          "Mendix",
-        ],
-      },
-      {
-        name: "Data engineering",
-        items: [
-          "Python",
-          "pandas",
-          "dbt",
-          "DuckDB",
-          "MotherDuck",
-          "Bruin",
-          "PyArrow",
-          "Parquet",
-          "Kestra",
-          "Airflow",
-          "Spark",
-          "Flink",
-          "dlt",
-          "Kafka Streams",
-          "KSQL",
-          "Avro",
-          "BigQuery",
-          "GCS",
-          "GCP",
-          "Terraform",
-          "Docker Compose",
-        ],
-      },
-    ],
+    heading: "Mes compétences, et où je les ai utilisées",
+    intro: "Chaque groupe renvoie à un poste ou à un projet public vérifiable.",
+    usedIn: "Mis en pratique :",
+    names: {
+      backend: "Backend",
+      frontend: "Frontend",
+      messaging: "Messagerie et bases de données",
+      pipelines: "Pipelines de données",
+      warehouse: "Lac, entrepôt et tableaux de bord",
+      delivery: "Livraison, tests et sécurité",
+      coursework: "Pratiqué pendant le Zoomcamp"
+    }
   },
   education: {
     heading: "Formation",
     certsHeading: "Certifications",
+    verify: "Vérifier le badge",
     items: [
       {
         title: "Programme d'échange en informatique — Intelligence artificielle",
@@ -347,6 +342,12 @@ export const fr: Dictionary = {
     ],
     certs: [
       {
+        title: "Astronomer Certified for AI Orchestration Fundamentals",
+        issuer: "Astronomer",
+        date: "Sept. 2026",
+        url: "https://www.credly.com/badges/b314e215-a53f-4d43-bb90-f3d4d1f730bd",
+      },
+      {
         title: "Rapid Developer Certificate",
         issuer: "Mendix",
         date: "Janv. 2024",
@@ -362,14 +363,12 @@ export const fr: Dictionary = {
     context: "Collègue à l'Agence de Développement du Digital (ADD)",
   },
   contact: {
-    heading: "Contact",
-    intro:
-      "Basé à Rabat. Ouvert aux postes d'ingénieur logiciel et Data Engineer en Europe francophone, y compris dans des équipes data-platform où Java, Kafka et Python se transfèrent.",
+    heading: "Parlons de votre équipe",
+    intro: "Je suis ouvert aux postes d'ingénieur logiciel et de data engineer en Europe francophone, surtout dans les équipes où Java, Kafka et Python se rencontrent.",
     email: "E-mail",
-    phone: "Téléphone",
-    linkedin: "LinkedIn",
-    github: "GitHub",
-    cvVersions: "Versions du CV",
+    copy: "Copier l'adresse e-mail",
+    copied: "Copié",
+    phone: "Téléphone"
   },
   footer: {
     nameLine: "Rabat, Maroc",
