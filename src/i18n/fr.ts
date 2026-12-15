@@ -150,10 +150,10 @@ export const fr: Dictionary = {
       status: "Le flux des arrivées est lu par lots bornés. La prochaine étape est un job Flink continu avec des fenêtres en temps événement. La table des arrivées du tableau de bord utilise encore un petit échantillon et non le flux en direct."
     },
     "streaming-kafka-pyflink": {
-      oneLiner: "Traitement de flux en temps événement avec Redpanda, PyFlink et PostgreSQL : fenêtres d'une heure, watermarks et checkpoints.",
+      oneLiner: "Traitement de flux en temps événement avec Redpanda, PyFlink et PostgreSQL : des totaux horaires justes même quand les courses arrivent en retard.",
       description: "Une pile de streaming compacte, construite pendant le Zoomcamp de DataTalksClub. Un producteur Python simule des courses de taxi, Redpanda les transporte, et deux jobs PyFlink écrivent dans PostgreSQL : l'un transmet les événements, l'autre les agrège.",
       problem: "Les événements n'arrivent pas dans l'ordre. Si l'on compte les courses au moment où elles atteignent le système, une course en retard tombe dans la mauvaise heure et les totaux sont faux.",
-      solution: "Le job d'agrégation utilise l'heure de départ portée par chaque événement. Flink regroupe les courses par zone de départ dans des fenêtres fixes d'une heure et attend cinq secondes les retardataires avant de fermer une fenêtre. La table de sortie a pour clé la fenêtre et la zone : un résultat répété met à jour une ligne au lieu d'en ajouter une. Le producteur envoie volontairement environ une course sur cinq avec trois à dix secondes de retard pour éprouver ce mécanisme.",
+      solution: "Le job d'agrégation utilise l'heure de départ portée par chaque événement : Flink ajoute chaque course à l'heure à laquelle elle appartient, par zone de départ. Les totaux sont mis à jour en continu. La table de sortie a pour clé l'heure et la zone : un total modifié met à jour sa ligne au lieu d'en ajouter une. Le producteur envoie volontairement environ une course sur cinq en retard pour éprouver ce mécanisme. Lors d'un essai, une course arrivée avec deux heures de retard a bien été ajoutée à la bonne heure.",
       features: [
         "Producteur temps réel avec événements volontairement en retard",
         "Job de transmission de Redpanda vers PostgreSQL",
@@ -165,7 +165,7 @@ export const fr: Dictionary = {
       decisions: [
         {
           title: "Temps événement plutôt que temps de traitement",
-          body: "Le résultat dépend de l'heure de départ de la course : relire le topic redonne les mêmes fenêtres."
+          body: "Le résultat dépend de l'heure de départ de la course : relire le topic redonne les mêmes totaux."
         },
         {
           title: "Clé primaire sur la table de sortie",

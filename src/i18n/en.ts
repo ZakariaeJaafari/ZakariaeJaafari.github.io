@@ -150,10 +150,10 @@ export const en: Dictionary = {
       status: "The arrivals stream is read in bounded batches. A continuous Flink job with event-time windows is the next step, and the arrivals table on the dashboard still uses a small sample rather than the live feed."
     },
     "streaming-kafka-pyflink": {
-      oneLiner: "Event-time stream processing with Redpanda, PyFlink and PostgreSQL: one-hour windows, watermarks and checkpoints.",
+      oneLiner: "Event-time stream processing with Redpanda, PyFlink and PostgreSQL: hourly totals that stay correct when rides arrive late.",
       description: "A compact streaming stack built during the DataTalksClub Zoomcamp. A Python producer simulates taxi rides, Redpanda carries them, and two PyFlink jobs write to PostgreSQL: one passes events through, the other aggregates them.",
       problem: "Events do not arrive in order. If trips are counted by the moment they reach the system, a late ride lands in the wrong hour and the totals are wrong.",
-      solution: "The aggregation job uses the pickup time carried by each event. Flink groups rides into one-hour tumbling windows per pickup zone and waits five seconds for stragglers before closing a window. The sink table is keyed on window and zone, so a repeated result updates a row instead of adding one. The producer deliberately sends about one ride in five late, by three to ten seconds, to exercise this.",
+      solution: "The aggregation job uses the pickup time carried by each event, so Flink adds every ride to the hour it belongs to, per pickup zone. Totals are updated continuously. The sink table is keyed on hour and zone, so a changed total updates its row instead of adding one. The producer deliberately sends about one ride in five late to exercise this. In a test run, a ride that arrived two hours late was still added to the right hour.",
       features: [
         "Realtime producer with deliberately late events",
         "Pass-through job from Redpanda to PostgreSQL",
@@ -165,7 +165,7 @@ export const en: Dictionary = {
       decisions: [
         {
           title: "Event time over processing time",
-          body: "Results depend on when the ride started, so replaying the topic gives the same windows."
+          body: "Results depend on when the ride started, so replaying the topic gives the same totals."
         },
         {
           title: "Primary key on the sink",

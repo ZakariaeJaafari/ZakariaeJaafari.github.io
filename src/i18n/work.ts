@@ -73,16 +73,16 @@ const en: Record<string, WorkCopy> = {
   },
   "streaming-kafka-pyflink": {
     short:
-      "Simulated taxi rides published to Redpanda, counted per pickup zone in one-hour event-time windows by Flink, and written to PostgreSQL.",
+      "Simulated taxi rides published to Redpanda, counted per pickup zone and hour by Flink, and written to PostgreSQL. Late rides still land in the right hour.",
     figures: [
-      { value: "1 h", label: "event-time windows" },
-      { value: "5 s", label: "watermark" },
+      { value: "1 h", label: "event-time buckets" },
+      { value: "3", label: "parallel tasks" },
       { value: "10 s", label: "between checkpoints" },
     ],
     flow: [
       ["Producer", "Rides, about 20% late"],
       ["Redpanda", "Kafka-compatible topic"],
-      ["PyFlink", "One-hour tumbling windows"],
+      ["PyFlink", "Hourly totals by event time"],
       ["PostgreSQL", "Trips and revenue per zone"],
     ],
   },
@@ -175,16 +175,16 @@ const fr: Record<string, WorkCopy> = {
   },
   "streaming-kafka-pyflink": {
     short:
-      "Des courses de taxi simulées, publiées dans Redpanda, comptées par zone de départ sur des fenêtres d'une heure par Flink, puis écrites dans PostgreSQL.",
+      "Des courses de taxi simulées, publiées dans Redpanda, comptées par zone de départ et par heure avec Flink, puis écrites dans PostgreSQL. Une course en retard tombe quand même dans la bonne heure.",
     figures: [
-      { value: "1 h", label: "fenêtres en temps événement" },
-      { value: "5 s", label: "de watermark" },
+      { value: "1 h", label: "tranches en temps événement" },
+      { value: "3", label: "tâches parallèles" },
       { value: "10 s", label: "entre deux checkpoints" },
     ],
     flow: [
       ["Producteur", "Courses, environ 20 % en retard"],
       ["Redpanda", "Topic compatible Kafka"],
-      ["PyFlink", "Fenêtres fixes d'une heure"],
+      ["PyFlink", "Totaux horaires en temps événement"],
       ["PostgreSQL", "Courses et revenus par zone"],
     ],
   },
@@ -277,16 +277,16 @@ const ar: Record<string, WorkCopy> = {
   },
   "streaming-kafka-pyflink": {
     short:
-      "رحلات تاكسي مُحاكاة تُنشر في Redpanda، ويحسبها Flink حسب منطقة الانطلاق في نوافذ من ساعة واحدة، ثم تُكتب في PostgreSQL.",
+      "رحلات تاكسي مُحاكاة تُنشر في Redpanda، ويحسبها Flink حسب منطقة الانطلاق والساعة، ثم تُكتب في PostgreSQL. وتُحتسب الرحلة المتأخرة في ساعتها الصحيحة.",
     figures: [
-      { value: "1 h", label: "نوافذ حسب زمن الحدث" },
-      { value: "5 s", label: "علامة مائية زمنية" },
+      { value: "1 h", label: "فترات حسب زمن الحدث" },
+      { value: "3", label: "مهام متوازية" },
       { value: "10 s", label: "بين نقاط الحفظ" },
     ],
     flow: [
       ["المنتِج", "رحلات، نحو 20% منها متأخرة"],
       ["Redpanda", "موضوع متوافق مع Kafka"],
-      ["PyFlink", "نوافذ ثابتة من ساعة"],
+      ["PyFlink", "مجاميع كل ساعة حسب زمن الحدث"],
       ["PostgreSQL", "الرحلات والإيرادات لكل منطقة"],
     ],
   },
